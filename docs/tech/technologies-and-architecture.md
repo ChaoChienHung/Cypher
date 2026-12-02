@@ -1,6 +1,6 @@
 # Cypher 專案全方位技術與架構手冊 (Technologies & Architecture)
 
-本文件整合了本專案（特別是 `vigenere-vault` 模組及其 PySide6 GUI 與 CLI）所運用的所有**密碼學演算法**、**圖形介面架構**、**終端機技術**與**安全防禦機制**。
+本文件整合了本專案（特別是 `vigenere-vault` 模組及其 PySide6 GUI 與 CLI）所運用的所有**密碼學演算法**、**圖形介面架構**、**終端機技術**與**安全防禦機制**。設計理由、密碼學淵源與攻擊面分析見 [vigenere-vault-design.md](../design/vigenere-vault-design.md)。
 
 ---
 
@@ -11,6 +11,7 @@
 3. [CLI 終端機進階技術 (Rich & CLI)](#三cli-終端機進階技術-rich--cli)
 4. [軟體架構與資安工程細節](#四軟體架構與資安工程細節)
 5. [技術矩陣一覽表](#五技術矩陣一覽表)
+6. [獨立應用程式打包與編譯技術 (Application Bundling)](#六獨立應用程式打包與編譯技術-application-bundling)
 
 ---
 
@@ -82,7 +83,7 @@
 `cli.py` 提供專業級的終端操作介面，支援互動與非互動兩種工作模式：
 
 ### 1. 雙模架構 (Dual-Mode Design)
-- **非互動模式 (Argparse Subcommands)**：支援 `list`、`add`、`delete`、`export`、`create` 等子指令，能無縫整合至 Shell 腳本、CI/CD 流程或管線處理（Piping）。
+- **非互動模式 (Argparse Subcommands)**：支援 `list`（別名 `query`，以 `--export` 匯出）、`add`、`delete`（別名 `rm`）、`create`、`interactive` 等子指令，能無縫整合至 Shell 腳本、CI/CD 流程或管線處理（Piping）。
 - **互動選單模式 (Interactive Menu)**：無參數執行時自動啟動美化互動控制台。
 
 ### 2. Rich 彩色終端渲染

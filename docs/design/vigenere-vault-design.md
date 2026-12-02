@@ -1,6 +1,8 @@
-# Vigenère Vault 技術分析與密碼學淵源
+# Vigenère Vault 設計分析與密碼學淵源（Design）
 
-本文詳細剖析 `vigenere-vault` 所採用的各項技術、密碼學歷史對照、學術理論淵源，以及該設計在密碼分析（Cryptanalysis）角度的特性。
+本文詳細剖析 `vigenere-vault` 所採用的各項技術、密碼學歷史對照、學術理論淵源，以及該設計在密碼分析（Cryptanalysis）角度的特性；說明「為什麼這樣設計」與其演進。現行實作細節以 [technologies-and-architecture.md](../tech/technologies-and-architecture.md) 為準。
+
+> 版本說明：第一、三節描述初版實作（`random.randint` 產生 Salt、32 個特殊符號）。2.0 版已改用 CSPRNG `secrets.randbelow` 與 33 個特殊符號（含空格），並修正 `lstrip` 字首剝除問題，見第六節演進紀錄。
 
 ---
 
@@ -135,3 +137,29 @@
 
 - **歷史與業界淵源**：加鹽防彩虹表、金鑰流生成、多租戶資料隔離與可抵賴性，皆為密碼學殿堂的核心題目。
 - **獨創性與價值**：作為個人探索與資安 PoC，該實作展現了高度一致且嚴密的密碼學演進思維，是絕佳的資安技術學習教具與概念驗證原型。
+
+---
+
+## 六、演進紀錄（Evolution）
+
+以下為已完成的里程碑（原記於 `vigenere-vault/TODO.md`「已完成項目」）；未完成的路線圖見根目錄 [TODO.md](../../TODO.md)。
+
+- **結構化屬性與標籤篩選（Properties & Tag Filtering）**：
+  - 支援 `title`（標題）、`category`（類型）、`tags`（多標籤）與 `created_at`（時間戳記）。
+  - 智能 JSON 封裝全欄位加密，並保證對舊版純文字機密 100% 向後相容。
+  - PySide6 GUI 與 CLI 同步支援多條件即時過濾（關鍵字、標籤下拉選單、類型過濾）。
+- **初始化 Git 版本庫並排除敏感檔案**：建立 `.gitignore` 排除 `Secrets.txt`、`decodedSecrets.*` 與系統暫存檔。
+- **架構重構與模組化（`core.py`）**：
+  - 修正舊版 `lstrip` 誤刪字首問題，改用嚴格的 `[len(key):]` 切割（初版模組 README 的「移除字首建議」即指此問題：若金鑰第一個字元與機密開頭相同，`decrypted.lstrip(key)` 會意外去除機密字元）。
+  - 解決字典衝突問題，改以實體行號索引定位（`VaultEntry`）。
+  - 使用 Python 內建 CSPRNG `secrets.randbelow` 升級 8 位數 Salt。
+- **進階彩色終端介面（`cli.py`）**：
+  - 支援 Rich 彩色終端面板與格式化表格。
+  - 支援子指令體系（`list`、`add`、`delete`、`create`、`interactive`）與互動選單。
+  - 支援 `getpass` 隱藏式密碼輸入防側錄。
+- **現代桌面圖形介面（`gui.py`）**：
+  - 全面採用 PySide6 (Qt 6) 打造科技深色風格視窗。
+  - 具備即時搜尋過濾、雙擊複製剪貼簿、金鑰遮罩切換、批次新增與多格式匯出。
+- **原生打包（`build.py`）**：以 PyInstaller 產生雙擊即開的 macOS `.app`。
+- **完整技術文件撰寫（`docs/`）**：撰寫技術規格手冊、密碼學歷史對照、四步演化心智模型與攻擊面分析。
+- **密碼學演算法強度（持續觀察）**：維吉尼亞密碼本質上屬於字元替換式的多表密碼，適合教學與概念驗證（PoC）；高安全性場景可將底層加密模組升級為 AES-GCM 或 ChaCha20-Poly1305，保留隨機 Salt 與多金鑰隔離設計（見第四節升級地圖與 TODO）。
