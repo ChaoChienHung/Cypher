@@ -2,6 +2,12 @@
 
 Root instructions and **repo-wide non-regression invariants** for **Cypher**（Python 3 + PySide6 6.5+ / Rich 13+；核心模組 `vigenere-vault/`）。共用術語、Repository Map、日常工作流與唯一完整的文件分工表在 `README.md`（「文件分工」）；`docs/` 分類與功能導覽在 `docs/README.md`。
 
+## Related
+
+- `README.md`：術語、Repository Map、日常工作流與文件分工表。
+- `docs/`：規格、契約、流程、指南與技術現況；從 `docs/README.md` 進入。
+- `skills/`：可攜任務流程（目前沒有）；依下方「文件與 Skills」的方式檢查。
+
 ## Commands
 
 目前沒有自動化測試套件（Pytest 套件列在 `TODO.md`）。修改程式後至少執行：
@@ -18,7 +24,7 @@ GUI 變更需實際以 `python3 vigenere-vault/gui.py` 開啟測試用保險庫�
 
 ### Always
 
-- 開始前讀 `README.md`（術語、Repository Map、文件分工）與 `docs/README.md`（功能導覽）；接續工作時讀 `HANDOFF.md` 並核對 `git status --short`。
+- **先從索引進入（無條件）**：任何非瑣碎任務開始前，先做「文件與 Skills」的兩步（`docs/README.md` 路由、`skills/` 觸發條件），並讀 `README.md`（術語、Repository Map、文件分工）。接手工作時讀 `HANDOFF.md` 並核對 `git status --short`。
 - 加解密、Salt、金鑰流與保險庫讀寫邏輯只放在 `vigenere-vault/core.py`；`gui.py`、`cli.py`、`main.py` 只呼叫 `core.py`，不另寫一份演算法。
 - 只用另建的測試保險庫驗證；不讀取、不修改、不輸出真實的 `Secrets.txt` 內容。
 - 修改文件時閱讀上下文，避免矛盾或重複；行為或指令改變時同步更新 `README.md`、`vigenere-vault/README.md` 與 `docs/` 中受影響的段落。
@@ -36,14 +42,14 @@ GUI 變更需實際以 `python3 vigenere-vault/gui.py` 開啟測試用保險庫�
 - 把 `TODO.md` 或 `REVIEW.md` 中未指派的項目當成進行中的工作。
 - 在日誌、例外訊息或終端輸出中印出 Master Key。
 
-## Documentation & Skills
+## 文件與 Skills（Documentation & Skills）
 
-`docs/` 目前只有：
+本文件不放「任務 → 文件」的路由：路由集中在一處，才能持續增加而不讓本文件膨脹。沒有 Agent 會自動載入這兩個資料夾，所以任何非瑣碎任務開始前：
 
-- 技術現況與實作細節（`tech/`）
-- 設計理由、密碼學淵源與演進（`design/`）
+1. **`docs/`**：讀 `docs/README.md`，並打開它為這個任務指向的每份文件。新增路由時改 `docs/README.md`，不改本文件。
+2. **`skills/`**：本 repo 目前沒有。新增後用 `grep -H '^description:' skills/*/SKILL.md` 列出觸發條件；描述中的 `Use when ...` 符合任務時，完整讀該 `SKILL.md` 並照做。
 
-其餘分類（`specs/`、`rules/`、`workflows/`、`guide/`、`templates/`、`agents/` 等）有內容時才建立，放置規則見 `docs/README.md`。本 repo 沒有 `skills/`。
+本 repo 專屬流程放 `docs/workflows/`；可攜、自足的流程放 `skills/`（放置規則見 `docs/README.md`）。
 
 ## Repo-wide non-regression invariants
 
