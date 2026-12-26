@@ -33,6 +33,7 @@
 | `tech/` | 用了什麼技術、目前怎麼實作 | 描述現況 | [tech/technologies-and-architecture.md](tech/technologies-and-architecture.md) |
 | `agents/` | 跨專案可攜的 Agent 護欄、Eval、工作流與踩坑紀錄 | 依各檔用途 | 唯一例外目錄，見下方說明 |
 | `miscellaneous/` | 暫時不屬於以上類別的參考資料 | 不約束 | — |
+| `local/` | 只留在這台電腦的私人筆記與草稿 | 不約束；不進 Git，正式文件不連到這裡 | — |
 
 放置判斷：
 
